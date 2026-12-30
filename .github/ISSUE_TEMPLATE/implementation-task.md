@@ -41,13 +41,16 @@ It is a unit test in Gherkin, and does not belong here, when:
             and gives one
           Then legion starts, and answers to that name
 
-UNITS. Only for logic that no feature can prove, or that would make no sense
-shown in one: maths against known answers, a rule over very many inputs, an order
-of events that a feature cannot force. One line each: what it proves, and why no
-feature can. "none" is the usual answer.
+UNITS. A unit test exists because we could not be sure of the logic just by
+reading it, and no feature proves it: maths against known answers, a rule over
+very many inputs, an order of events that a feature cannot force. One exception:
+a rule that is easy to read, but would lose data, leak it or let somebody in if
+it broke quietly. One line each: what it proves, and which of these it is. "none"
+is the usual answer.
 
 NEVER: the same thing tested twice, a wrapper or a getter, the wording of an
-error, or a test written for coverage.
+error, or a test written for coverage. Coverage is not a gate, and a line that no
+test reaches is not a reason to write one.
 
 Say where the feature file lives, mirroring the source tree: behaviour whose
 entry point is `src/a/b.rs` is in `tests/a/b.feature`. When it is generated from
